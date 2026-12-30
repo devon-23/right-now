@@ -88,6 +88,7 @@ function showIntro() {
   find("clock").textContent = clock;
   find("when").textContent = `${suffix}, ${/day$/.test(day) && !day.includes(",") ? day.toLowerCase() : day}`;
   fit(find("clock"));
+  focusHeading();
   find("start").addEventListener("click", () => showGuess(0));
 }
 
@@ -260,6 +261,11 @@ async function showEnd() {
       }`,
     );
     find("recap").append(item);
+  });
+  // Stage 1 only: goes away once there's a new game every day.
+  find("again").addEventListener("click", () => {
+    progress.clear();
+    showIntro();
   });
   focusHeading();
 }
