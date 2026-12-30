@@ -1,0 +1,90 @@
+{
+  "id": "stage-1",
+  "moment": "2026-12-30T04:35:08Z",
+  "maxGuess": 8330000000,
+  "questions": [
+    {
+      "id": "births-minute",
+      "prompt": "were born in the next minute?",
+      "category": "grounded",
+      "answer": 252,
+      "confidence": "ESTIMATED",
+      "explanation": "The UN projects 132.5 million births for 2026. We divided by the minutes in a year.",
+      "sources": [
+        {
+          "label": "UN World Population Prospects 2024",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "steam-cs2",
+      "prompt": "were playing Counter-Strike 2 on Steam?",
+      "category": "live",
+      "answer": 536890,
+      "confidence": "COUNTED",
+      "explanation": "Steam publishes a live player count. We wrote it down.",
+      "sources": [
+        {
+          "label": "Steam Web API",
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730"
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "birthday",
+      "prompt": "have their birthday on December 29?",
+      "category": "grounded",
+      "answer": 22800000,
+      "confidence": "ESTIMATED",
+      "explanation": "World population divided by 365.25. It assumes birthdays are spread evenly, which they aren't quite.",
+      "sources": [
+        {
+          "label": "UN World Population Prospects 2024",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "toilet",
+      "prompt": "were on the toilet? Number twos only.",
+      "category": "zany",
+      "answer": 42000000,
+      "confidence": "NAPKIN MATH",
+      "explanation": "A UK survey suggests 1.66 visits a day at about 4.4 minutes each. We assumed the whole planet is like that, at all hours.",
+      "sources": [
+        {
+          "label": "ZOE Big Poo Review",
+          "url": "https://zoe.com/learn/fascinating-insights-from-the-big-poo-review"
+        },
+        {
+          "label": "UN population",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "space",
+      "prompt": "were in space?",
+      "category": "wildcard",
+      "answer": 10,
+      "confidence": "COUNTED",
+      "explanation": "Two crew lists agree. One also includes Laika and a mannequin in a Tesla. We don't.",
+      "sources": [
+        {
+          "label": "People in Space",
+          "url": "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json"
+        },
+        {
+          "label": "Launch Library 2",
+          "url": "https://ll.thespacedevs.com/2.3.0/astronauts/?in_space=true"
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}

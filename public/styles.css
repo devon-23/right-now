@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* One flat color per game, picked by the time of day in the frozen moment. */
+:root {
+  --ground: #15123b;
+  --ink: #f6f0df;
+  --pop: #ffd23f;
+  --on-pop: #15123b;
+  --thumb: 40px;
+}
+[data-sky="dawn"] { --ground: #ffc93c; --ink: #1d1440; --pop: #1d1440; --on-pop: #ffc93c; }
+[data-sky="day"] { --ground: #1b4fdb; --ink: #ffffff; --pop: #ffe14d; --on-pop: #10245f; }
+[data-sky="dusk"] { --ground: #ff7a45; --ink: #22102e; --pop: #22102e; --on-pop: #ffb08f; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--ground);
+  color: var(--ink);
+  font: 500 1.0625rem/1.4 "Archivo", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, p, ol { margin: 0; }
+h1:focus { outline: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bar, main { width: 100%; max-width: 860px; margin-inline: auto; }
+.bar { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; }
+.wordmark { font-weight: 800; }
+.bar-note::first-letter { text-transform: uppercase; }
+.bar-note { text-align: right; font-variant-numeric: tabular-nums; }
+
+main { flex: 1; display: flex; }
+.screen { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 12px; }
+
+.lead, .prompt { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.lead { max-width: 17em; }
+
+/* The number. app.js stretches it to fill the line. */
+.figure { height: clamp(120px, 27vh, 270px); display: flex; align-items: center; overflow: hidden; }
+.number {
+  font-size: 160px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--pop);
+}
+.unit { min-height: 1.2em; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); font-weight: 800; line-height: 1.15; }
+.aside { margin-top: 20px; max-width: 34em; }
+
+.button {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: 3px solid var(--pop);
+  border-radius: 0;
+  background: var(--pop);
+  color: var(--on-pop);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.button:active { transform: translateY(2px); }
+.button:disabled { background: transparent; color: var(--ink); border-color: currentColor; border-style: dashed; cursor: not-allowed; }
+
+/* The native thumb stops half its width short of each end, so everything on the scale does too. */
+.scale { margin-top: 24px; }
+.ticks { position: relative; height: 1.5em; margin: 6px calc(var(--thumb) / 2) 0; font-size: 0.875rem; }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+input[type="range"] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 6px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+input[type="range"]:active { cursor: grabbing; }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 6px solid var(--pop);
+  border-radius: 50%;
+  background: var(--ground);
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 6px solid var(--pop);
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.fine { display: flex; gap: 10px; margin-top: 14px; }
+.step, .type input { height: 52px; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: inherit; font: inherit; }
+.step { flex: 0 0 60px; font-size: 1.75rem; font-weight: 700; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.type { flex: 1; min-width: 0; }
+.type input { width: 100%; padding: 0 14px; text-align: center; }
+.type input::placeholder { color: inherit; opacity: 0.8; }
+.hint { min-height: 1.4em; margin-top: 6px; text-align: center; }
+
+/* Reveal: you are a ring above the line, the truth is a solid diamond below it. */
+.result { margin-top: 48px; }
+.track { position: relative; height: 34px; margin: 0 calc(var(--thumb) / 2); }
+.track::before { content: ""; position: absolute; inset: 14px calc(var(--thumb) / -2); background: var(--ink); }
+.gap { position: absolute; top: 11px; height: 12px; background: var(--pop); }
+.marker { position: absolute; top: 17px; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+.you { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 5px solid var(--ink); border-radius: 50%; background: var(--ground); }
+.truth::before { content: ""; position: absolute; inset: 5px; background: var(--pop); transform: rotate(45deg); }
+.marker b { position: absolute; left: 50%; transform: translateX(var(--shift, -50%)); white-space: nowrap; }
+.you b { bottom: calc(100% + 6px); }
+.truth b { top: calc(100% + 10px); }
+.result .ticks { margin-top: 34px; }
+
+.after { transition: opacity 0.3s; }
+.after[data-waiting] { opacity: 0; visibility: hidden; }
+.verdict { margin-top: 14px; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.points { font-size: 1.125rem; }
+.proof { margin-top: 14px; padding-top: 14px; border-top: 2px solid; }
+.stamp { display: inline-block; margin-right: 4px; padding: 0 6px; border: 2px solid; font-size: 0.875rem; }
+.sources { margin-top: 6px; }
+
+.end { justify-content: flex-start; padding-top: 12px; }
+.end .figure { height: clamp(110px, 22vh, 230px); }
+.total { margin-top: 16px; font-size: 1.25rem; }
+.recap { margin-top: 20px; padding: 0; list-style: none; }
+.recap li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0; border-top: 2px solid; }
+.recap .question { font-weight: 800; }
+.recap .score { font-weight: 800; font-variant-numeric: tabular-nums; }
+.recap .detail { grid-column: 1 / -1; }
+.notice { margin: auto; font-size: 1.25rem; }
+
+/* Short phones: keep the lock button on screen. */
+@media (max-height: 700px) {
+  .figure { height: 100px; }
+  .scale { margin-top: 8px; }
+  .result { margin-top: 36px; }
+  .button { margin-top: 10px; min-height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

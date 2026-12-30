@@ -1,0 +1,12 @@
+{
+  "name": "right-now",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A daily game about how many people on Earth are doing something at one moment",
+  "scripts": {
+    "build": "node scripts/build-fixed-puzzle.mjs",
+    "dev": "node scripts/build-fixed-puzzle.mjs && node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Right Now</title>
+    <meta name="description" content="Five questions about what everyone on Earth was doing at one moment." />
+    <meta name="theme-color" content="#15123b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315123b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd23f'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-sky="night">
+    <header class="bar">
+      <p class="wordmark">Right Now</p>
+      <p class="bar-note" id="bar-note"></p>
+    </header>
+    <main id="screen"></main>
+    <p class="sr-only" id="announcer" role="status"></p>
+    <noscript><p class="notice">This game needs JavaScript. It's mostly a slider.</p></noscript>
+
+    <template id="intro-template">
+      <section class="screen intro">
+        <h1 class="lead" tabindex="-1">How many people on Earth were doing it at</h1>
+        <div class="figure"><span class="number" data-clock></span></div>
+        <p class="unit" data-when></p>
+        <p class="aside">Five questions. One guess each. Nobody knows these, so relax.</p>
+        <button class="button" data-start>Start guessing</button>
+      </section>
+    </template>
+
+    <template id="guess-template">
+      <section class="screen">
+        <h1 class="prompt" tabindex="-1"><span>How many people</span> <span data-prompt></span></h1>
+        <div class="figure" aria-hidden="true"><span class="number" data-number>?</span></div>
+        <p class="unit" data-unit aria-hidden="true">Drag to guess</p>
+        <form class="controls" novalidate>
+          <div class="scale">
+            <input type="range" min="0" max="1000" step="1" value="500" aria-label="Your guess" data-slider />
+            <div class="ticks" aria-hidden="true" data-ticks></div>
+          </div>
+          <div class="fine">
+            <button type="button" class="step" data-down aria-label="A little lower">&minus;</button>
+            <label class="type">
+              <span class="sr-only">Type a guess, like 23 million</span>
+              <input type="text" autocomplete="off" enterkeyhint="done" placeholder="or type it: 23 million" aria-describedby="type-hint" data-text />
+            </label>
+            <button type="button" class="step" data-up aria-label="A little higher">+</button>
+          </div>
+          <p class="hint" id="type-hint" data-hint></p>
+          <button class="button" data-lock disabled>Lock it in</button>
+        </form>
+      </section>
+    </template>
+
+    <template id="reveal-template">
+      <section class="screen">
+        <h1 class="prompt" tabindex="-1"><span>How many people</span> <span data-prompt></span></h1>
+        <div class="figure"><span class="sr-only" data-answer-text></span><span class="number" aria-hidden="true" data-number></span></div>
+        <p class="unit" aria-hidden="true" data-unit></p>
+        <div class="scale result" aria-hidden="true">
+          <div class="track">
+            <span class="gap" data-gap></span>
+            <span class="marker you" data-you><b data-you-label></b></span>
+            <span class="marker truth" data-truth><b>Truth</b></span>
+          </div>
+          <div class="ticks" data-ticks></div>
+        </div>
+        <div class="after" data-after>
+          <p class="verdict" data-verdict></p>
+          <p class="points" data-points></p>
+          <div class="proof">
+            <p><strong class="stamp" data-confidence></strong> <span class="sr-only">How we got this:</span> <span data-explanation></span></p>
+            <p class="sources" data-sources></p>
+          </div>
+          <button class="button" data-next></button>
+        </div>
+      </section>
+    </template>
+
+    <template id="end-template">
+      <section class="screen end">
+        <h1 class="lead" tabindex="-1" data-before></h1>
+        <div class="figure"><span class="number" data-number></span></div>
+        <p class="unit" data-below></p>
+        <p class="total"><strong data-total></strong> out of 5,000</p>
+        <ol class="recap" data-recap></ol>
+      </section>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
